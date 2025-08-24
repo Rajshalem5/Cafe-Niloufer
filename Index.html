@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nilfour - Premium Coffee Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .menu-item:hover .menu-overlay {
+            opacity: 1;
+        }
+        
+        .menu-overlay {
+            transition: all 0.3s ease;
+        }
+        
+        .floating-btn {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="bg-amber-50">
+    <!-- Navigation -->
+    <nav class="bg-amber-900 text-amber-50 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-mug-hot text-3xl text-amber-300"></i>
+                    <a href="#" class="text-2xl font-bold">Nilfour</a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-amber-50 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-amber-300 transition">Home</a>
+                    <a href="#menu" class="hover:text-amber-300 transition">Menu</a>
+                    <a href="#about" class="hover:text-amber-300 transition">About</a>
+                    <a href="#locations" class="hover:text-amber-300 transition">Locations</a>
+                    <a href="#contact" class="hover:text-amber-300 transition">Contact</a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#" class="hover:text-amber-300 transition"><i class="fas fa-search"></i></a>
+                    <a href="#" class="hover:text-amber-300 transition"><i class="fas fa-user"></i></a>
+                    <a href="#" class="hover:text-amber-300 transition"><i class="fas fa-shopping-bag"></i></a>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden py-4">
+                <a href="#home" class="block py-2 hover:text-amber-300 transition">Home</a>
+                <a href="#menu" class="block py-2 hover:text-amber-300 transition">Menu</a>
+                <a href="#about" class="block py-2 hover:text-amber-300 transition">About</a>
+                <a href="#locations" class="block py-2 hover:text-amber-300 transition">Locations</a>
+                <a href="#contact" class="block py-2 hover:text-amber-300 transition">Contact</a>
+                <div class="flex space-x-4 mt-3">
+                    <a href="#" class="hover:text-amber-300 transition"><i class="fas fa-search"></i></a>
+                    <a href="#" class="hover:text-amber-300 transition"><i class="fas fa-user"></i></a>
+                    <a href="#" class="hover:text-amber-300 transition"><i class="fas fa-shopping-bag"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg h-screen flex items-center justify-center text-center text-white">
+        <div class="container mx-auto px-4">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 text-amber-300">Nilfour Coffee</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Experience the golden taste of our premium coffee blends, crafted with passion and perfection.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#menu" class="bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-8 rounded-full transition duration-300">View Menu</a>
+                <a href="#locations" class="bg-transparent hover:bg-amber-900 text-white font-bold py-3 px-8 border-2 border-amber-300 rounded-full transition duration-300">Find a Store</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-16 bg-amber-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-amber-900">Our Signature Blends</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105">
+                    <div class="h-64 bg-amber-200 flex items-center justify-center">
+                        <div class="floating-btn">
+                            <i class="fas fa-mug-hot text-8xl text-amber-700"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-amber-900">Golden Sunrise</h3>
+                        <p class="text-gray-600 mb-4">Our signature blend with hints of caramel and citrus, perfect for morning energy.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-amber-700">$4.99</span>
+                            <button class="bg-amber-600 hover:bg-amber-700 text-white py-2 px-4 rounded-full transition">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105">
+                    <div class="h-64 bg-amber-300 flex items-center justify-center">
+                        <div class="floating-btn">
+                            <i class="fas fa-mug-hot text-8xl text-amber-800"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-amber-900">Amber Delight</h3>
+                        <p class="text-gray-600 mb-4">A smooth medium roast with notes of chocolate and toasted nuts.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-amber-700">$5.49</span>
+                            <button class="bg-amber-600 hover:bg-amber-700 text-white py-2 px-4 rounded-full transition">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105">
+                    <div class="h-64 bg-amber-400 flex items-center justify-center">
+                        <div class="floating-btn">
+                            <i class="fas fa-mug-hot text-8xl text-amber-900"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-amber-900">Honeycomb Latte</h3>
+                        <p class="text-gray-600 mb-4">Sweet honey-infused latte with a touch of cinnamon for warmth.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-amber-700">$5.99</span>
+                            <button class="bg-amber-600 hover:bg-amber-700 text-white py-2 px-4 rounded-full transition">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-amber-900">Our Menu</h2>
+            
+            <div class="flex flex-wrap mb-8 justify-center">
+                <button class="menu-category active bg-amber-600 text-white px-6 py-2 rounded-full mx-2 mb-2" data-category="all">All</button>
+                <button class="menu-category bg-amber-100 hover:bg-amber-200 px-6 py-2 rounded-full mx-2 mb-2" data-category="coffee">Coffee</button>
+                <button class="menu-category bg-amber-100 hover:bg-amber-200 px-6 py-2 rounded-full mx-2 mb-2" data-category="tea">Tea</button>
+                <button class="menu-category bg-amber-100 hover:bg-amber-200 px-6 py-2 rounded-full mx-2 mb-2" data-category="pastry">Pastries</button>
+                <button class="menu-category bg-amber-100 hover:bg-amber-200 px-6 py-2 rounded-full mx-2 mb-2" data-category="special">Specialties</button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-items">
+                <!-- Menu items will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-amber-100">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-8 lg:mb-0 lg:pr-12">
+                    <h2 class="text-3xl font-bold mb-6 text-amber-900">Our Story</h2>
+                    <p class="text-gray-700 mb-4">Founded in 2010, Nilfour began as a small coffee cart with a big dream - to bring warmth and joy through exceptional coffee experiences. Our name, inspired by the golden hues of sunrise (Nil meaning blue in some languages, four representing the morning hour), reflects our commitment to new beginnings.</p>
+                    <p class="text-gray-700 mb-6">Today, we source the finest beans from sustainable farms worldwide, roast them to perfection in-house, and serve each cup with the same passion that started it all.</p>
+                    <a href="#" class="inline-block bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-6 rounded-full transition">Learn More</a>
+                </div>
+                <div class="lg:w-1/2">
+                    <div class="relative rounded-xl overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?ixlib=rb-4.0.3" alt="Coffee beans" class="w-full h-auto">
+                        <div class="absolute inset-0 bg-amber-900 bg-opacity-30 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-amber-300 cursor-pointer hover:text-amber-200 transition"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section id="locations" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-amber-900">Find a Nilfour Near You</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Location 1 -->
+                <div class="bg-amber-50 rounded-xl shadow-md overflow-hidden border border-amber-200">
+                    <div class="h-48 bg-amber-300 flex items-center justify-center">
+                        <i class="fas fa-map-marker-alt text-6xl text-amber-800"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-amber-900">Downtown</h3>
+                        <p class="text-gray-600 mb-2">123 Sunshine Ave</p>
+                        <p class="text-gray-600 mb-4">Open: 6:30 AM - 9:00 PM</p>
+                        <a href="#" class="text-amber-600 hover:text-amber-800 font-semibold">Get Directions →</a>
+                    </div>
+                </div>
+                
+                <!-- Location 2 -->
+                <div class="bg-amber-50 rounded-xl shadow-md overflow-hidden border border-amber-200">
+                    <div class="h-48 bg-amber-400 flex items-center justify-center">
+                        <i class="fas fa-map-marker-alt text-6xl text-amber-900"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-amber-900">Riverside</h3>
+                        <p class="text-gray-600 mb-2">456 Golden Blvd</p>
+                        <p class="text-gray-600 mb-4">Open: 7:00 AM - 8:30 PM</p>
+                        <a href="#" class="text-amber-600 hover:text-amber-800 font-semibold">Get Directions →</a>
+                    </div>
+                </div>
+                
+                <!-- Location 3 -->
+                <div class="bg-amber-50 rounded-xl shadow-md overflow-hidden border border-amber-200">
+                    <div class="h-48 bg-amber-500 flex items-center justify-center">
+                        <i class="fas fa-map-marker-alt text-6xl text-amber-900"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-amber-900">Hillside</h3>
+                        <p class="text-gray-600 mb-2">789 Amber Lane</p>
+                        <p class="text-gray-600 mb-4">Open: 6:00 AM - 7:30 PM</p>
+                        <a href="#" class="text-amber-600 hover:text-amber-800 font-semibold">Get Directions →</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-8 rounded-full transition">View All Locations</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-amber-900 text-amber-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">What Our Customers Say</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-amber-800 p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-amber-600 flex items-center justify-center mr-4">
+                            <span class="text-xl font-bold">JD</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Jane Doe</h4>
+                            <div class="flex text-amber-300">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"The Golden Sunrise blend is my absolute favorite! It's the perfect way to start my day. The atmosphere in Nilfour cafes is always warm and inviting."</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-amber-800 p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-amber-600 flex items-center justify-center mr-4">
+                            <span class="text-xl font-bold">JS</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">John Smith</h4>
+                            <div class="flex text-amber-300">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"As a coffee connoisseur, I appreciate the quality and consistency of Nilfour's brews. Their baristas are knowledgeable and always friendly."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-amber-800 p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-amber-600 flex items-center justify-center mr-4">
+                            <span class="text-xl font-bold">AM</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Alice Miller</h4>
+                            <div class="flex text-amber-300">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"The Honeycomb Latte is divine! I also love their commitment to sustainability. Nilfour has become my go-to coffee spot for both quality and values."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-amber-100">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4 text-amber-900">Join Our Golden Circle</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto text-gray-700">Subscribe to our newsletter for exclusive offers, new product announcements, and coffee tips.</p>
+            
+            <form class="max-w-md mx-auto flex">
+                <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 rounded-l-full focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-3 rounded-r-full transition">Subscribe</button>
+            </form>
+            
+            <p class="mt-4 text-sm text-gray-600">We respect your privacy. Unsubscribe at any time.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row">
+                <div class="lg:w-1/2 mb-8 lg:mb-0 lg:pr-12">
+                    <h2 class="text-3xl font-bold mb-6 text-amber-900">Get in Touch</h2>
+                    <p class="text-gray-700 mb-6">Have questions or feedback? We'd love to hear from you! Reach out to our team and we'll get back to you as soon as possible.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-amber-600 mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-bold text-amber-900">Our Headquarters</h4>
+                                <p class="text-gray-600">123 Sunshine Ave, Suite 100<br>Golden City, GC 12345</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-phone-alt text-amber-600 mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-bold text-amber-900">Call Us</h4>
+                                <p class="text-gray-600">(123) 456-7890</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-envelope text-amber-600 mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-bold text-amber-900">Email Us</h4>
+                                <p class="text-gray-600">hello@nilfour.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <form class="bg-amber-50 p-8 rounded-xl shadow-md">
+                        <div class="mb-4">
+                            <label for="name" class="block text-gray-700 font-medium mb-2">Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 rounded-lg border border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 rounded-lg border border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="subject" class="block text-gray-700 font-medium mb-2">Subject</label>
+                            <input type="text" id="subject" class="w-full px-4 py-2 rounded-lg border border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 rounded-lg border border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-4 rounded-lg transition">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-amber-900 text-amber-50 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-mug-hot text-2xl text-amber-300"></i>
+                        <span class="text-xl font-bold">Nilfour</span>
+                    </div>
+                    <p class="mb-4">Bringing warmth and joy through exceptional coffee experiences since 2010.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-amber-300 hover:text-amber-200 transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-amber-300 hover:text-amber-200 transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-amber-300 hover:text-amber-200 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-amber-300 hover:text-amber-200 transition"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="hover:text-amber-300 transition">Home</a></li>
+                        <li><a href="#menu" class="hover:text-amber-300 transition">Menu</a></li>
+                        <li><a href="#about" class="hover:text-amber-300 transition">About Us</a></li>
+                        <li><a href="#locations" class="hover:text-amber-300 transition">Locations</a></li>
+                        <li><a href="#contact" class="hover:text-amber-300 transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Information</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-amber-300 transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-amber-300 transition">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-amber-300 transition">Shipping Policy</a></li>
+                        <li><a href="#" class="hover:text-amber-300 transition">Refund Policy</a></li>
+                        <li><a href="#" class="hover:text-amber-300 transition">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Opening Hours</h3>
+                    <ul class="space-y-2">
+                        <li class="flex justify-between"><span>Monday - Friday</span> <span>6:30 AM - 9:00 PM</span></li>
+                        <li class="flex justify-between"><span>Saturday</span> <span>7:00 AM - 8:00 PM</span></li>
+                        <li class="flex justify-between"><span>Sunday</span> <span>7:30 AM - 7:00 PM</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-amber-800 mt-8 pt-8 text-center">
+                <p>&copy; 2023 Nilfour Coffee. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-amber-600 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center transition-opacity duration-300 opacity-0 invisible">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Menu filtering
+        const menuCategories = document.querySelectorAll('.menu-category');
+        const menuItemsContainer = document.getElementById('menu-items');
+        
+        // Sample menu data
+        const menuItems = [
+            { name: "Golden Sunrise", category: "coffee", price: "$4.99", description: "Signature blend with caramel and citrus notes" },
+            { name: "Amber Delight", category: "coffee", price: "$5.49", description: "Medium roast with chocolate and nutty flavors" },
+            { name: "Honeycomb Latte", category: "coffee", price: "$5.99", description: "Sweet honey-infused latte with cinnamon" },
+            { name: "Sunset Espresso", category: "coffee", price: "$3.99", description: "Rich and bold espresso shot" },
+            { name: "Golden Chai", category: "tea", price: "$4.49", description: "Spiced chai tea with a golden twist" },
+            { name: "Citrus Mint Tea", category: "tea", price: "$4.29", description: "Refreshing mint tea with citrus notes" },
+            { name: "Croissant", category: "pastry", price: "$3.49", description: "Buttery flaky croissant" },
+            { name: "Almond Croissant", category: "pastry", price: "$3.99", description: "Croissant filled with almond cream" },
+            { name: "Golden Scone", category: "pastry", price: "$3.29", description: "Traditional scone with a golden crust" },
+            { name: "Sunbeam Special", category: "special", price: "$6.49", description: "Seasonal specialty drink" },
+            { name: "Caramel Cloud", category: "special", price: "$6.99", description: "Fluffy cold brew with caramel foam" },
+            { name: "Golden Frappe", category: "special", price: "$6.29", description: "Iced blended coffee with golden syrup" }
+        ];
+        
+        // Render all menu items initially
+        renderMenuItems(menuItems);
+        
+        // Add click event to category buttons
+        menuCategories.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                menuCategories.forEach(btn => btn.classList.remove('active', 'bg-amber-600', 'text-white'));
+                menuCategories.forEach(btn => btn.classList.add('bg-amber-100', 'hover:bg-amber-200'));
+                
+                // Add active class to clicked button
+                button.classList.add('active', 'bg-amber-600', 'text-white');
+                button.classList.remove('bg-amber-100', 'hover:bg-amber-200');
+                
+                const category = button.dataset.category;
+                
+                if (category === 'all') {
+                    renderMenuItems(menuItems);
+                } else {
+                    const filteredItems = menuItems.filter(item => item.category === category);
+                    renderMenuItems(filteredItems);
+                }
+            });
+        });
+        
+        // Function to render menu items
+        function renderMenuItems(items) {
+            menuItemsContainer.innerHTML = '';
+            
+            items.forEach(item => {
+                const menuItem = document.createElement('div');
+                menuItem.className = 'menu-item bg-amber-50 rounded-lg shadow-md overflow-hidden relative';
+                menuItem.innerHTML = `
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-amber-900">${item.name}</h3>
+                        <p class="text-gray-600 my-2">${item.description}</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="font-bold text-amber-700">${item.price}</span>
+                            <button class="bg-amber-600 hover:bg-amber-700 text-white py-1 px-4 rounded-full text-sm transition">Add to Order</button>
+                        </div>
+                    </div>
+                    <div class="menu-overlay absolute inset-0 bg-amber-900 bg-opacity-80 flex items-center justify-center opacity-0">
+                        <span class="text-white font-bold">${item.price}</span>
+                    </div>
+                `;
+                
+                menuItemsContainer.appendChild(menuItem);
+            });
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
